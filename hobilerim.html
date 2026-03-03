@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Şehirler</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Ana Sayfa</a>
+    <a href="hakkimda.html">Hakkımda</a>
+    <a href="hobilerim.html">Hobilerim</a>
+    <a href="iletisim.html">İletişim</a>
+     
+</nav>
+
+<h1>Şehirler</h1>
+
+
+<div id="map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+    var map = L.map('map').setView([41.0082, 28.9784], 13);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    L.marker([41.0082, 28.9784]).addTo(map)
+        .bindPopup("Favori Şehrim: İstanbul")
+        .openPopup();
+
+    L.marker([39.925533, 32.866287]).addTo(map)
+        .bindPopup("Yaşadığım Şehir: Ankara")
+        .openPopup();
+
+    L.marker([40.3133, 36.5544]).addTo(map)
+        .bindPopup("Doğduğum Şehir: Tokat");
+</script>
+
+</body>
+</html>
